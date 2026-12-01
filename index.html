@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Akshay Vyas</title>
-<meta name="description" content="Akshay Vyas is a PhD candidate in Computer Science at UT Dallas working on evaluation of machine learning systems and learned inference with formal guarantees. First author at NeurIPS 2026 (Spotlight) and AAAI 2026. On the 2026–27 job market.">
+<meta name="description" content="Akshay Vyas is a PhD candidate in Computer Science at UT Dallas working on evaluation of machine learning systems and learned inference with formal guarantees. First author at NeurIPS 2026 (Spotlight), AAAI 2027 and AAAI 2026. On the 2026–27 job market.">
 <meta name="author" content="Akshay Vyas">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://akshay25vyas.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Akshay Vyas">
 <meta property="og:title" content="Akshay Vyas, PhD candidate in Computer Science at UT Dallas">
-<meta property="og:description" content="Evaluation of machine learning systems and learned inference with guarantees. First author at NeurIPS 2026 (Spotlight) and AAAI 2026. On the 2026–27 job market.">
+<meta property="og:description" content="Evaluation of machine learning systems and learned inference with guarantees. First author at NeurIPS 2026 (Spotlight), AAAI 2027 and AAAI 2026. On the 2026–27 job market.">
 <meta property="og:url" content="https://akshay25vyas.github.io/">
 <meta property="og:image" content="https://akshay25vyas.github.io/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="profile:last_name" content="Vyas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Akshay Vyas, PhD candidate at UT Dallas">
-<meta name="twitter:description" content="Evaluation of machine learning systems and learned inference with guarantees. NeurIPS 2026 Spotlight and AAAI 2026.">
+<meta name="twitter:description" content="Evaluation of machine learning systems and learned inference with guarantees. NeurIPS 2026 Spotlight, AAAI 2027 and AAAI 2026.">
 <meta name="twitter:image" content="https://akshay25vyas.github.io/og-card.png">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
@@ -512,11 +512,11 @@ a.pub-fig:hover .play { background: var(--accent); transform: scale(1.06); }
       <div class="prose bio">
         <p>I'm a PhD candidate in Computer Science at The University of Texas at Dallas, finishing in Spring 2027. I'm fortunate to be advised by Professor Nicholas&nbsp;Ruozzi and to work closely with Professor Vibhav&nbsp;Gogate. My research focuses on two connected problems: evaluation that tracks what people actually notice, and learned inference that keeps formal guarantees.</p>
         <p>In my first-author AAAI 2026 paper, we showed that pixel and n-gram metrics barely move when models are trained to respect task invariants, while most Fréchet distances on learned features improve. I'm now comparing what human raters notice with what automatic judges notice, from metrics to LLM judges and reward models. My first-author NeurIPS 2026 Spotlight introduced Neural Dual Bounds, to our knowledge the first learned MAP bound predictor that is valid by construction for any network output.</p>
-        <p>Before the PhD I spent nearly three years building production systems at Swiggy, Goldman Sachs and Microsoft, and I bring that engineering to research. I integrated a neural bound predictor into a C++ branch-and-bound solver that queries it at every search node with millisecond latency, and I built perception components for an AR assistant that our team demonstrated at MIT under DARPA's Perceptually-enabled Task Guidance program.</p>
+        <p>Before the PhD I spent nearly three years building production systems at Swiggy, Goldman Sachs and Microsoft, and I bring that engineering to research. For my first-author AAAI 2027 paper, Learning to Bound, I integrated a neural bound predictor into a C++ branch-and-bound solver that queries it at every search node with millisecond latency, and I built perception components for an AR assistant that our team demonstrated at MIT under DARPA's Perceptually-enabled Task Guidance program.</p>
       </div>
       <dl class="highlights">
         <div><dt>NeurIPS 2026</dt><dd>Spotlight (top 1% of submissions), first author</dd></div>
-        <div><dt>AAAI 2026</dt><dd>First author, 17.6% acceptance</dd></div>
+        <div><dt>AAAI 2027 and AAAI 2026</dt><dd>First author on both, 13.2% and 17.6% acceptance</dd></div>
         <div><dt>NeurIPS 2024</dt><dd>Datasets and Benchmarks, co-author</dd></div>
         <div><dt>Industry</dt><dd>Nearly 3 years at Swiggy, Goldman Sachs and Microsoft</dd></div>
       </dl>
@@ -525,6 +525,7 @@ a.pub-fig:hover .play { background: var(--accent); transform: scale(1.06); }
     <section id="news" class="sec" aria-labelledby="h-news">
       <h2 id="h-news">News</h2>
       <ol class="news">
+        <li><time datetime="2026-12">Dec 2026</time><p><b>Learning to Bound</b> was accepted at AAAI 2027.</p></li>
         <li><time datetime="2026-11">Nov 2026</time><p>The camera-ready paper, a <a href="neural-dual-bounds/">project page</a> and a <a href="https://recorder-v3.slideslive.com/?share=115623&amp;s=d3f4f6d9-5b10-481e-86d6-8b44aef29d86" target="_blank" rel="noopener">video presentation</a> for <b>Neural Dual Bounds</b> are up, ahead of the NeurIPS 2026 poster session on December 10.</p></li>
         <li><time datetime="2026-10">Oct 2026</time><p>Posted <b>Learning to Bound</b> and an extended version of our AAAI 2026 paper, with its full appendix, on arXiv.</p></li>
         <li><time datetime="2026-10">Oct 2026</time><p>I'm on the job market for full-time research scientist and research engineer roles from January 2027, research internships, and faculty positions.</p></li>
@@ -572,6 +573,49 @@ a.pub-fig:hover .play { background: var(--accent); transform: scale(1.06); }
           </div>
         </article>
 
+        <article class="pub" id="learning-to-bound">
+          <div class="pub-fig static">
+            <svg class="tree" viewBox="0 0 240 150" role="img" aria-label="Schematic of branch-and-bound search: the learned bound never rises along a path, and a branch whose bound falls below the best solution found so far is pruned.">
+              <line class="edge hot" x1="120" y1="26" x2="72" y2="70"/>
+              <line class="edge cut" x1="120" y1="26" x2="172" y2="70"/>
+              <line class="edge hot" x1="72" y1="70" x2="44" y2="116"/>
+              <line class="edge" x1="72" y1="70" x2="104" y2="116"/>
+              <circle class="node hot" cx="120" cy="26" r="15"/><text x="120" y="26">8.9</text>
+              <circle class="node hot" cx="72" cy="70" r="15"/><text x="72" y="70">8.1</text>
+              <circle class="node cut" cx="172" cy="70" r="15"/><text class="cutlabel" x="172" y="70">7.2</text>
+              <circle class="node hot" cx="44" cy="116" r="15"/><text x="44" y="116">7.6</text>
+              <circle class="node" cx="104" cy="116" r="15"/><text x="104" y="116">7.9</text>
+              <text class="note" x="172" y="98">pruned</text>
+              <text class="note" x="200" y="132">best found 7.4</text>
+            </svg>
+          </div>
+          <div class="pub-body">
+            <p class="pub-venue"><span class="venue">AAAI 2027</span><span class="badge">First author</span></p>
+            <h3 class="pub-title">Learning to Bound: Monotonic, Calibrated Neural Upper Bounds for MPE Inference</h3>
+            <p class="pub-authors"><b>Akshay Vyas</b>, Hailiang Dong, Shivvrat Arya, Brij Malhotra, Tahrima Rahman, Vibhav Gogate, Nicholas Ruozzi</p>
+            <p class="pub-tldr">Neural bounds that are monotone by construction and calibrated with finite-sample coverage, used as heuristics inside AND/OR branch-and-bound. On Bayesian networks they are 5 to 10 times tighter than mini-bucket bounds at i-bound 4 and arrive in milliseconds.</p>
+            <p class="pub-rate">AAAI 2027: 13.2% acceptance (5,545 of 42,024 submissions).</p>
+            <div class="pub-links">
+              <a class="pill pdf" href="https://arxiv.org/pdf/2610.39305" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>PDF</a>
+              <a class="pill" href="https://arxiv.org/abs/2610.39305" target="_blank" rel="noopener">arXiv</a>
+              <button type="button" class="pill" aria-expanded="false" aria-controls="learning-to-bound-abstract">Abstract</button>
+              <button type="button" class="pill" aria-expanded="false" aria-controls="learning-to-bound-bibtex">BibTeX</button>
+            </div>
+            <div class="more-box" id="learning-to-bound-abstract" hidden><p>Probabilistic graphical models (PGMs) compactly encode structured joint distributions, but Most Probable Explanation (MPE), which finds the highest-probability assignment to unobserved variables, remains computationally intractable in large, densely structured models. Anytime systematic search, such as branch-and-bound (B&amp;B), is a popular approach, but its efficiency depends on tight admissible upper bounds that are often prohibitively expensive to compute using classical methods like Mini-Bucket Elimination (MBE). We introduce Learning to Bound (L2B), a data-driven framework that amortizes bound computation cost by training a neural predictor. L2B targets two key properties required for effective search bounds: admissibility, which is achieved via statistical calibration techniques, and progressive tightening as evidence accumulates, which is enforced through structural architectural constraints that ensure monotonicity by construction. Across challenging benchmarks, L2B delivers tighter, monotonic bounds at orders-of-magnitude lower cost on every PGM family, and yields measurable improvements when integrated with branch-and-bound on high-treewidth instances.</p></div>
+            <div class="more-box" id="learning-to-bound-bibtex" hidden><pre id="bib-l2b">@inproceedings{vyas2027learning,
+  title     = {Learning to Bound: Monotonic, Calibrated Neural
+               Upper Bounds for {MPE} Inference},
+  author    = {Vyas, Akshay and Dong, Hailiang and Arya, Shivvrat
+               and Malhotra, Brij and Rahman, Tahrima
+               and Gogate, Vibhav and Ruozzi, Nicholas},
+  booktitle = {Proceedings of the AAAI Conference
+               on Artificial Intelligence},
+  year      = {2027},
+  note      = {To appear. Preprint: arXiv:2610.39305}
+}</pre><button type="button" class="btn-small" data-copy-from="bib-l2b">Copy BibTeX</button></div>
+          </div>
+        </article>
+
         <article class="pub" id="evaluating-metrics">
           <button type="button" class="pub-fig" data-full="aaai-colorization-full.jpg" data-caption="Invariant-based regularization in image colorization. Left: ground truth, ChromaGAN trained with a segmentation invariant, and the ChromaGAN baseline, with their segmentation masks below. Right: the same comparison for ColorFormer with a depth invariant. The regularized models keep object boundaries and depth cues that the baselines lose." aria-label="Enlarge the colorization figure">
             <img src="aaai-thumb.jpg" alt="Colorized ladybug images with their segmentation masks: the model trained with a segmentation invariant keeps the beetle's boundary, while the baseline lets green bleed into it." width="640" height="400">
@@ -604,46 +648,6 @@ a.pub-fig:hover .play { background: var(--accent); transform: scale(1.06); }
   year      = {2026},
   doi       = {10.1609/aaai.v40i31.39808}
 }</pre><button type="button" class="btn-small" data-copy-from="bib-aaai">Copy BibTeX</button></div>
-          </div>
-        </article>
-
-        <article class="pub" id="learning-to-bound">
-          <div class="pub-fig static">
-            <svg class="tree" viewBox="0 0 240 150" role="img" aria-label="Schematic of branch-and-bound search: the learned bound never rises along a path, and a branch whose bound falls below the best solution found so far is pruned.">
-              <line class="edge hot" x1="120" y1="26" x2="72" y2="70"/>
-              <line class="edge cut" x1="120" y1="26" x2="172" y2="70"/>
-              <line class="edge hot" x1="72" y1="70" x2="44" y2="116"/>
-              <line class="edge" x1="72" y1="70" x2="104" y2="116"/>
-              <circle class="node hot" cx="120" cy="26" r="15"/><text x="120" y="26">8.9</text>
-              <circle class="node hot" cx="72" cy="70" r="15"/><text x="72" y="70">8.1</text>
-              <circle class="node cut" cx="172" cy="70" r="15"/><text class="cutlabel" x="172" y="70">7.2</text>
-              <circle class="node hot" cx="44" cy="116" r="15"/><text x="44" y="116">7.6</text>
-              <circle class="node" cx="104" cy="116" r="15"/><text x="104" y="116">7.9</text>
-              <text class="note" x="172" y="98">pruned</text>
-              <text class="note" x="200" y="132">best found 7.4</text>
-            </svg>
-          </div>
-          <div class="pub-body">
-            <p class="pub-venue"><span class="venue">Under review</span><span class="badge">First author</span></p>
-            <h3 class="pub-title">Learning to Bound: Monotonic, Calibrated Neural Upper Bounds for MPE Inference</h3>
-            <p class="pub-authors"><b>Akshay Vyas</b>, Hailiang Dong, Shivvrat Arya, Brij Malhotra, Tahrima Rahman, Vibhav Gogate, Nicholas Ruozzi</p>
-            <p class="pub-tldr">Neural bounds that are monotone by construction and calibrated with finite-sample coverage, used as heuristics inside AND/OR branch-and-bound. On Bayesian networks they are 5 to 10 times tighter than mini-bucket bounds at i-bound 4 and arrive in milliseconds.</p>
-            <div class="pub-links">
-              <a class="pill pdf" href="https://arxiv.org/pdf/2610.39305" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>PDF</a>
-              <a class="pill" href="https://arxiv.org/abs/2610.39305" target="_blank" rel="noopener">arXiv</a>
-              <button type="button" class="pill" aria-expanded="false" aria-controls="learning-to-bound-abstract">Abstract</button>
-              <button type="button" class="pill" aria-expanded="false" aria-controls="learning-to-bound-bibtex">BibTeX</button>
-            </div>
-            <div class="more-box" id="learning-to-bound-abstract" hidden><p>Probabilistic graphical models (PGMs) compactly encode structured joint distributions, but Most Probable Explanation (MPE), which finds the highest-probability assignment to unobserved variables, remains computationally intractable in large, densely structured models. Anytime systematic search, such as branch-and-bound (B&amp;B), is a popular approach, but its efficiency depends on tight admissible upper bounds that are often prohibitively expensive to compute using classical methods like Mini-Bucket Elimination (MBE). We introduce Learning to Bound (L2B), a data-driven framework that amortizes bound computation cost by training a neural predictor. L2B targets two key properties required for effective search bounds: admissibility, which is achieved via statistical calibration techniques, and progressive tightening as evidence accumulates, which is enforced through structural architectural constraints that ensure monotonicity by construction. Across challenging benchmarks, L2B delivers tighter, monotonic bounds at orders-of-magnitude lower cost on every PGM family, and yields measurable improvements when integrated with branch-and-bound on high-treewidth instances.</p></div>
-            <div class="more-box" id="learning-to-bound-bibtex" hidden><pre id="bib-l2b">@article{vyas2026learning,
-  title     = {Learning to Bound: Monotonic, Calibrated Neural
-               Upper Bounds for {MPE} Inference},
-  author    = {Vyas, Akshay and Dong, Hailiang and Arya, Shivvrat
-               and Malhotra, Brij and Rahman, Tahrima
-               and Gogate, Vibhav and Ruozzi, Nicholas},
-  journal   = {arXiv preprint arXiv:2610.39305},
-  year      = {2026}
-}</pre><button type="button" class="btn-small" data-copy-from="bib-l2b">Copy BibTeX</button></div>
           </div>
         </article>
 
@@ -709,7 +713,7 @@ a.pub-fig:hover .play { background: var(--accent); transform: scale(1.06); }
           </div>
         </li>
       </ul>
-      <p class="fineprint">NeurIPS 2026 spotlight and acceptance counts from the program chairs' decision letter. Acceptance rates: NeurIPS 2026 and AAAI 2026 from <a href="https://openaccept.org/c/ai/neurips/2026/" target="_blank" rel="noopener">OpenAccept</a> and <a href="https://openaccept.org/c/ai/aaai/2026/" target="_blank" rel="noopener">OpenAccept</a>. NeurIPS 2024 Datasets and Benchmarks from the <a href="https://media.neurips.cc/Conferences/NeurIPS2024/NeurIPS2024-Fact_Sheet.pdf" target="_blank" rel="noopener">NeurIPS 2024 fact sheet</a>.</p>
+      <p class="fineprint">NeurIPS 2026 spotlight and acceptance counts from the program chairs' decision letter. Acceptance rates: NeurIPS 2026, AAAI 2027 and AAAI 2026 from <a href="https://openaccept.org/c/ai/neurips/2026/" target="_blank" rel="noopener">OpenAccept</a>, <a href="https://openaccept.org/c/ai/aaai/2027/" target="_blank" rel="noopener">OpenAccept</a> and <a href="https://openaccept.org/c/ai/aaai/2026/" target="_blank" rel="noopener">OpenAccept</a>. NeurIPS 2024 Datasets and Benchmarks from the <a href="https://media.neurips.cc/Conferences/NeurIPS2024/NeurIPS2024-Fact_Sheet.pdf" target="_blank" rel="noopener">NeurIPS 2024 fact sheet</a>.</p>
     </section>
 
     <section id="research" class="sec" aria-labelledby="h-research">
@@ -863,13 +867,14 @@ a.pub-fig:hover .play { background: var(--accent); transform: scale(1.06); }
           <div class="prose"><p>The network outputs antisymmetric edge messages on a join graph, so every output, whether trained, untrained or adversarial, yields a valid upper bound on the MAP value. For MAP it trains self-supervised against a smooth dual objective, with no LP solver and no optimal labels. On UAI benchmark models its warm starts tighten JGLP's bound in the early iterations, where a search spends its time, and test-time adaptation extends the method to MAP under multiple constraints.</p></div>
         </div>
         <div class="result">
-          <div class="result-head"><h4>Learning to Bound</h4><span class="badge quiet">Under review</span></div>
+          <div class="result-head"><h4>Learning to Bound</h4><span class="badge">AAAI 2027</span></div>
           <div class="prose"><p>A network that is monotone by construction, combined with stratified conformal calibration, gives fast heuristics for AND/OR branch-and-bound. On Bayesian networks its bounds are 5 to 10 times tighter than mini-bucket bounds at i-bound 4 and arrive in milliseconds. Along search paths it records zero ordering violations, where an unconstrained network inverts roughly one step in four.</p></div>
         </div>
         <div class="thread-links">
           <a href="neural-dual-bounds/">Neural Dual Bounds project page</a>
           <a href="neural-dual-bounds/Neural_Dual_Bounds_NeurIPS_2026.pdf" target="_blank" rel="noopener">Read the NeurIPS 2026 paper</a>
           <a href="https://recorder-v3.slideslive.com/?share=115623&amp;s=d3f4f6d9-5b10-481e-86d6-8b44aef29d86" target="_blank" rel="noopener">Watch the video presentation</a>
+          <a href="https://arxiv.org/abs/2610.39305" target="_blank" rel="noopener">Read the AAAI 2027 paper</a>
         </div>
       </article>
 
@@ -1087,7 +1092,7 @@ a.pub-fig:hover .play { background: var(--accent); transform: scale(1.06); }
       </div>
     </section>
 
-    <footer class="foot">© 2026 Akshay Vyas. Updated November 2026.</footer>
+    <footer class="foot">© 2026 Akshay Vyas. Updated December 2026.</footer>
   </main>
 </div>
 
