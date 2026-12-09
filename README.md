@@ -6,7 +6,7 @@ Live site: https://akshay25vyas.github.io/
 
 ## What's in this repository
 
-Everything for the homepage sits at the top level, so it can be uploaded in one go from GitHub's file picker. The one folder, `neural-dual-bounds/`, holds the project page for the NeurIPS 2026 paper.
+Everything for the homepage sits at the top level, so it can be uploaded in one go from GitHub's file picker. Two folders hold project pages: `neural-dual-bounds/` for the NeurIPS 2026 paper and `learning-to-bound/` for the AAAI 2027 paper.
 
 | Files | What they are |
 |---|---|
@@ -19,6 +19,7 @@ Everything for the homepage sits at the top level, so it can be uploaded in one 
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Browser and phone icons |
 | `robots.txt`, `sitemap.xml` | Help search engines find the site |
 | `neural-dual-bounds/` | Project page for the NeurIPS 2026 Spotlight paper, with its PDF (see below) |
+| `learning-to-bound/` | Project page for the AAAI 2027 paper (see below) |
 
 ## Neural Dual Bounds project page
 
@@ -75,3 +76,16 @@ Projects are under `<section id="projects"`. Each `<article class="pub project">
 ## Refresh the LinkedIn preview
 
 LinkedIn caches link previews. After changing `og-card.png` or the page description, paste the site address into https://www.linkedin.com/post-inspector/ and click **Inspect** to refresh it.
+
+## Learning to Bound project page
+
+Live at https://akshay25vyas.github.io/learning-to-bound/. It links the paper on arXiv rather than hosting a PDF.
+
+| Files in `learning-to-bound/` | What they are |
+|---|---|
+| `index.html` | The page. It is generated, so edit the sources in `_src/` and rebuild instead of editing it directly |
+| `og-card.png`, `paper-first-page.jpg` | Link preview image and the paper thumbnail |
+| `katex/` | Fonts and styles for the math (MIT license, included) |
+| `_src/` | Build sources, the tables parsed from the paper, and a screenshot test. Not published. `_src/README.md` explains how to rebuild |
+
+The homepage links to it from the Dec 2026 news item, the Project page button on the paper under Publications, and the links under Research.

@@ -1,0 +1,12 @@
+{
+  "name": "learning-to-bound-page",
+  "private": true,
+  "description": "Build sources for https://akshay25vyas.github.io/learning-to-bound/",
+  "scripts": {
+    "build": "node build.mjs ..",
+    "test": "node test/shot.mjs"
+  },
+  "dependencies": {
+    "katex": "0.16.47"
+  }
+}
