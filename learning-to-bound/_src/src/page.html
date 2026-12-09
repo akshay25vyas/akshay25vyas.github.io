@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning to Bound (AAAI 2027)</title>
+<meta name="description" content="Learning to Bound, accepted at AAAI 2027: neural upper bounds for MPE inference that are monotone by construction and calibrated with a finite-sample coverage guarantee, used as heuristics inside AND/OR branch-and-bound.">
+<meta name="author" content="Akshay Vyas, Hailiang Dong, Shivvrat Arya, Brij Malhotra, Tahrima Rahman, Vibhav Gogate, Nicholas Ruozzi">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://akshay25vyas.github.io/learning-to-bound/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Akshay Vyas">
+<meta property="og:title" content="Learning to Bound: Monotonic, Calibrated Neural Upper Bounds for MPE Inference">
+<meta property="og:description" content="AAAI 2027. Neural bounds for branch-and-bound that never rise as evidence is added, calibrated for high-probability validity, computed in milliseconds.">
+<meta property="og:url" content="https://akshay25vyas.github.io/learning-to-bound/">
+<meta property="og:image" content="https://akshay25vyas.github.io/learning-to-bound/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Learning to Bound, AAAI 2027. Monotone by construction, calibrated, milliseconds per bound.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learning to Bound (AAAI 2027)">
+<meta name="twitter:description" content="Neural bounds for branch-and-bound that never rise as evidence is added, calibrated for high-probability validity, computed in milliseconds.">
+<meta name="twitter:image" content="https://akshay25vyas.github.io/learning-to-bound/og-card.png">
+<meta name="citation_title" content="Learning to Bound: Monotonic, Calibrated Neural Upper Bounds for MPE Inference">
+<meta name="citation_author" content="Vyas, Akshay">
+<meta name="citation_author" content="Dong, Hailiang">
+<meta name="citation_author" content="Arya, Shivvrat">
+<meta name="citation_author" content="Malhotra, Brij">
+<meta name="citation_author" content="Rahman, Tahrima">
+<meta name="citation_author" content="Gogate, Vibhav">
+<meta name="citation_author" content="Ruozzi, Nicholas">
+<meta name="citation_publication_date" content="2027">
+<meta name="citation_conference_title" content="Proceedings of the AAAI Conference on Artificial Intelligence">
+<meta name="citation_arxiv_id" content="2610.39305">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2610.39305">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C111C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../newsreader-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script>document.documentElement.className += " js";</script>
+<style>
+{{css}}
+html:not(.js) .needs-js { display: none !important; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="bar-home" href="../" aria-label="Akshay Vyas, home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Akshay Vyas</span></a>
+    <nav class="bar-nav" aria-label="On this page">
+      <a href="#method">Method</a>
+      <a href="#bounds">Bounds</a>
+      <a href="#paths">Monotonicity</a>
+      <a href="#search">Search</a>
+      <a href="#limits">Limits</a>
+      <a href="#cite">Cite</a>
+    </nav>
+    <a class="btn btn-primary btn-sm bar-cta" href="https://arxiv.org/pdf/2610.39305" target="_blank" rel="noopener">Paper (PDF)</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="h-title">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="venue"><b>AAAI 2027</b><span class="badge">Main Technical Track</span><span class="count">13.2% acceptance (5,545 of 42,024 submissions)</span></p>
+        <h1 class="title" id="h-title"><span class="t1">Learning to Bound<span class="sr">:</span></span> <span class="t2">Monotonic, Calibrated Neural Upper Bounds for MPE Inference</span></h1>
+        <ul class="authors" aria-label="Authors">
+          <li><a href="../">Akshay Vyas</a></li>
+          <li>Hailiang Dong</li>
+          <li><a href="https://shivvrat.github.io/" target="_blank" rel="noopener">Shivvrat Arya</a></li>
+          <li>Brij Malhotra</li>
+          <li><a href="https://personal.utdallas.edu/~tahrima.rahman/" target="_blank" rel="noopener">Tahrima Rahman</a></li>
+          <li><a href="https://personal.utdallas.edu/~vibhav.gogate/" target="_blank" rel="noopener">Vibhav Gogate</a></li>
+          <li><a href="https://personal.utdallas.edu/~nicholas.ruozzi/" target="_blank" rel="noopener">Nicholas Ruozzi</a></li>
+        </ul>
+        <p class="affil">The University of Texas at Dallas</p>
+        <p class="lede">A neural network that predicts upper bounds for branch-and-bound search on probabilistic graphical models. Its bounds never rise as the search adds evidence, a statistical calibration makes them valid with a probability you choose, and each one takes milliseconds instead of seconds.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://arxiv.org/pdf/2610.39305" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>Paper (PDF)</a>
+          <a class="btn" href="https://arxiv.org/abs/2610.39305" target="_blank" rel="noopener">arXiv</a>
+          <a class="btn" href="#cite">Cite</a>
+        </div>
+        <p class="session"><b>AAAI 2027</b> takes place February 16 to 23, 2027, at the Palais des congrès in Montréal.</p>
+      </div>
+
+      <figure class="proof" aria-labelledby="proof-h">
+        <figcaption>
+          <p class="proof-claim" id="proof-h">\(g(x_{E'}) \,\le\, g(x_E)\)<span class="q">whenever \(E' \supseteq E\)</span></p>
+          <p class="proof-text">Each step down a search path assigns one more variable. A bound used to prune should only tighten along the way. An unconstrained network's prediction can rise (red); ours cannot.</p>
+        </figcaption>
+        {{hero}}
+        <ul class="legend"><li><i class="key-line"></i>L2B, monotone by construction</li><li><i class="key-line ctx"></i>Unconstrained network</li></ul>
+        <p class="fig-src">Schematic: the values are illustrative. The counts below are measured.</p>
+        <dl class="proof-read">
+          <div><dt>Bound rose from parent to child, L2B</dt><dd>0 of 3,000</dd></div>
+          <div><dt>Same, unconstrained network</dt><dd>823 of 3,000</dd></div>
+          <div><dt>Benchmark models</dt><dd>30</dd></div>
+        </dl>
+      </figure>
+    </div>
+
+    <dl class="short">
+      <div><dt>Monotone by construction</dt><dd>Positive weights, a saturating activation and an input encoding in which evidence can only switch bits on make the predicted bound non-increasing in evidence for any trained weights. Across 3,000 parent and child pairs on 30 models it never rose; an unconstrained network trained on the same data rose on 823.</dd></div>
+      <div><dt>Calibrated, with a guarantee you set</dt><dd>Stratified conformal calibration adds a margin per evidence-size bin, capped so that it cannot break monotonicity. At a target of \(\gamma = 0.999\) the bounds held on 1.00 of test queries for 28 of 30 models and 0.99 for the other two.</dd></div>
+      <div><dt>Milliseconds inside the solver</dt><dd>We integrated the network into the DAOOPT AND/OR branch-and-bound solver. Each bound takes under 10 ms, against seconds to minutes for mini-bucket and JGLP. After 10 minutes of search it found a better MPE solution than the mini-bucket heuristic on all 11 high-treewidth instances we tested.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="problem" aria-labelledby="h-problem">
+  <div class="wrap">
+    <h2 id="h-problem">Search is only as fast as its bounds</h2>
+    <div class="cols">
+      <div class="prose">
+        <p>The most probable explanation (MPE) of a probabilistic graphical model is the single most likely assignment to the variables we have not observed. Finding it exactly is NP-hard, and exact solvers such as AND/OR branch-and-bound get there by search. At every node they need an upper bound on the best score still reachable below it. If that bound falls below the best solution found so far, the whole subtree is pruned.</p>
+        <p>Classical bounds, mini-bucket elimination (MBE) and join-graph linear programming (JGLP), face a persistent tradeoff. Cheap configurations are too loose to prune much. Tight ones cost too much to run at every one of the many nodes a search visits.</p>
+        <p>Learning to Bound (L2B) moves the expensive part offline. For one fixed model, we compute high-quality MBE bounds for many partial assignments once, train a network to reproduce them, and query the network during search. Two properties that classical bounds have for free must then be recovered. A learned bound is not automatically an upper bound, and it is not automatically <em>monotone</em>: adding evidence should never raise it.</p>
+      </div>
+      <aside class="side" aria-label="Terms">
+        <dl>
+          <div><dt>Evidence \(x_E\).</dt> <dd>A partial assignment to a set of variables \(E\). Every search node is one.</dd></div>
+          <div><dt>\(h^*(x_E)\).</dt> <dd>The log-score of the best complete assignment consistent with \(x_E\). It can only go down as \(E\) grows.</dd></div>
+          <div><dt>i-bound.</dt> <dd>The size limit on mini-bucket clusters. A larger i-bound gives a tighter bound at exponentially higher cost.</dd></div>
+        </dl>
+        <p class="ref">In the paper: Sections 1 and 3.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="method" aria-labelledby="h-method">
+  <div class="wrap">
+    <h2 id="h-method">Monotone by architecture, valid by calibration</h2>
+
+    <figure class="fig" aria-labelledby="flow-title">
+      <figcaption><span class="fig-title" id="flow-title">From a search node to a calibrated bound</span></figcaption>
+      <div class="flow">
+        <div class="flow-step"><div class="flow-kind">Input</div><div class="flow-box"><b>Search node</b><span>partial assignment \(x_E\)</span></div></div>
+        <div class="flow-step"><div class="flow-kind">Fixed encoding</div><div class="flow-box"><b>One-hot, unassigned = 0</b><span>evidence only switches bits on</span></div></div>
+        <div class="flow-step learned"><div class="flow-kind">Learned offline</div><div class="flow-box"><b>Monotonic network</b><span>positive weights, output negated</span></div></div>
+        <div class="flow-step"><div class="flow-kind">Fit on held-out data</div><div class="flow-box"><b>Per-bin margin</b><span>\(+\,\hat q_\gamma^{B(x_E)}\), capped to never increase</span></div></div>
+        <div class="flow-step out"><div class="flow-kind">Output</div><div class="flow-box"><b>Bound \(g(x_E)\)</b><span>monotone, valid with probability \(\ge \gamma\)</span></div></div>
+      </div>
+    </figure>
+
+    <div class="cols">
+      <div class="prose">
+        <h3>1. Labels, computed once</h3>
+        <p>For each model we draw full assignments by Gibbs sampling, keep a random subset of the variables as evidence, and label it with an MBE bound at i-bound 10. Evidence sizes are drawn from an exponential distribution that favours small sets, because branch-and-bound meets far more nodes near the root. Each label costs 0.5 to 300 seconds, far too slow for search but affordable once, offline.</p>
+
+        <h3>2. Monotone in evidence, by construction</h3>
+        <p>Monotonic networks guarantee monotonicity in the <em>values</em> of their inputs. We need it in the <em>presence</em> of evidence, so we choose an encoding that turns one into the other.</p>
+        <div class="prop">
+          <h3>Lemma 1</h3>
+          <p>Let \(\phi\) encode a variable's values and \(e\) its unassigned state. If every value strictly dominates the unassigned state, \(\phi(j) > e\), and no two values are comparable, \(\phi(i) \not\le \phi(j)\) for \(i \ne j\), then a value-monotonic network applied to \([\phi(X_1), \dots, \phi(X_n)]\) is monotone in the inclusion of evidence, and the encoding creates no spurious order between values.</p>
+          <p class="why">One-hot codes with the all-zeros vector for "unassigned" satisfy both conditions, and that is the encoding we use.</p>
+        </div>
+        <p>The network is a Scalable Monotonic Neural Network (SMNN). Each layer uses positive weights \(W^+ = \exp(W')\), batch normalization without affine parameters, and a saturating non-decreasing activation. Negating the output turns "non-decreasing in the encoding" into "non-increasing in evidence":</p>
+        <div class="eq">\[f_\theta(z) = -\,W_L^{+}\,\sigma\!\big(\mathrm{BN}\big(W_{L-1}^{+}\,\sigma(\cdots W_1^{+} z)\big)\big).\]</div>
+        <p>The affine-free batch normalization matters. The exponential reparameterization makes output magnitudes collapse during training; standard batch normalization fixes that but adds a learnable scale parameter that breaks the monotonicity guarantee.</p>
+
+        <h3>3. Calibrated without undoing monotonicity</h3>
+        <p>A trained network still underestimates \(h^*\) on some queries. Conformal prediction fixes this without assuming a distribution: add the \(\gamma\)-quantile \(\hat q_\gamma\) of the residuals \(h^* - f_\theta\) measured on a held-out calibration set, and the bound holds with probability at least \(\gamma\). Errors are larger near the root, where little is assigned, so we fit one quantile per evidence-size bin:</p>
+        <div class="eq">\[g(x_E) = f_\theta(x_E) + \hat q_\gamma^{\,B(x_E)}, \qquad \hat q_\gamma^{\,b} \leftarrow \min\!\big(\hat q_\gamma^{\,b-1},\, \hat q_\gamma^{\,b}\big).\]</div>
+        <p>The cap on the right is what keeps the guarantee end to end. Uncapped, the quantiles tend to <em>grow</em> with evidence size, so a parent and child on either side of a bin boundary can have their correct order reversed by the calibration alone. On a model with no raw violations, the uncapped calibration produced 63 of 3,000.</p>
+      </div>
+      <aside class="side">
+        <p class="ref">In the paper: Section 4, Lemma 1, Equations 1 and 2, Algorithms 1 and 2, and Appendices B, C and J.</p>
+        <dl>
+          <div><dt>Coverage.</dt> <dd>The fraction of queries on which the bound is at least the true value. The calibration targets \(P[g(x_E) \ge h^*(x_E)] \ge \gamma\).</dd></div>
+          <div><dt>Exchangeability.</dt> <dd>The one assumption conformal calibration needs: calibration and test queries come from the same distribution.</dd></div>
+          <div><dt>UMLP.</dt> <dd>Our unconstrained comparison: an ordinary MLP trained on the same data with the same calibration.</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="bounds" aria-labelledby="h-bounds">
+  <div class="wrap">
+    <h2 id="h-bounds">Tighter than JGLP everywhere except the grids, at a coverage you choose</h2>
+    <div class="cols">
+      <div class="prose">
+        <p>We trained one network per model on 30 models from the UAI inference competitions, in seven families with induced widths from 10 to about 100. Each model has 20,000 labelled queries, split into training, validation, calibration and test sets. The chart compares the calibrated L2B bound with MBE and JGLP at i-bound 4 on held-out test queries.</p>
+        <p>At \(\gamma = 0.999\) the L2B bound is tighter than JGLP on {{n.vsJ999}} of 30 models, every model outside the grid family, with a median gap {{n.med999}} times smaller. It is tighter than MBE on {{n.vsMB999}} of 30. On the seven grids JGLP is tighter, at much higher cost per query. Lowering \(\gamma\) tightens the bound and spends coverage: at 0.95 L2B is tighter than JGLP on all 30 models, but {{n.short95}} of them fall short of 95% coverage on the test set.</p>
+      </div>
+      <aside class="side"><p class="ref">In the paper: Section 5, Table 1, and Table 15 in the appendix, which adds the MB column and \(\gamma = 0.99\).</p></aside>
+    </div>
+
+    <figure class="fig" aria-labelledby="bounds-title">
+      <figcaption><span class="fig-title" id="bounds-title">Relative gap to the true MPE value, lower is tighter</span><span class="fig-sub">Mean over test queries of \(|\text{bound} - \text{MPE}^*| / |\text{MPE}^*|\), log scale. The right column is L2B's test coverage, red where it is below the target \(\gamma\).</span></figcaption>
+      <div class="fig-tools">
+        <div class="seg needs-js" data-seg="bounds" role="group" aria-label="Confidence level">
+          <button type="button" data-g="0.95" aria-pressed="false">\(\gamma = 0.95\)</button>
+          <button type="button" data-g="0.99" aria-pressed="false">\(\gamma = 0.99\)</button>
+          <button type="button" data-g="0.999" aria-pressed="true">\(\gamma = 0.999\)</button>
+        </div>
+        <ul class="legend">
+          <li><i class="key-dot"></i>L2B (SMNN)</li>
+          <li><i class="key-diamond"></i>Unconstrained (UMLP)</li>
+          <li><i class="key-dot ctx"></i>JGLP</li>
+          <li><i class="key-ring"></i>Mini-bucket (MB)</li>
+        </ul>
+      </div>
+      <div class="plot" data-plot="bounds">{{boundsFig}}<div class="tip" role="status" hidden></div></div>
+      <details class="tableview"><summary>Show the numbers</summary><div class="table-wrap">{{boundsTable}}</div></details>
+      <p class="fig-src">Source: Table 15. MB and JGLP do not depend on \(\gamma\). An asterisk in the paper marks the models whose MPE value is exact; for the rest it is the best value known.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="paths" aria-labelledby="h-paths">
+  <div class="wrap">
+    <h2 id="h-paths">Zero ordering violations, before and after calibration</h2>
+    <div class="cols">
+      <div class="prose">
+        <p>Tightness one query at a time does not show whether a bound is usable inside search. For each of the 30 models we sampled 100 pairs of a search node and its child, the same evidence plus one more assigned variable, and counted pairs where the child's bound came out higher than its parent's.</p>
+        <p>The separation is categorical. L2B recorded 0 of 3,000, both from the raw network and after calibration. The unconstrained network, trained on the same data with the same calibration, rose on 849 pairs raw (28.3%) and 823 after calibration (27.4%), from 15.7% of pairs on random-uniform models to 59.0% on object detection. Calibration cannot repair this: it adds an offset per node and cannot restore an order the network never produced.</p>
+      </div>
+      <aside class="side"><p class="ref">In the paper: Section 5, Table 2, and Table 14 in the appendix.</p></aside>
+    </div>
+    <figure class="fig" aria-labelledby="paths-title">
+      <figcaption><span class="fig-title" id="paths-title">Pairs where the calibrated bound rose from parent to child, at \(\gamma = 0.999\)</span></figcaption>
+      <ul class="legend"><li><i class="key-dot"></i>L2B (SMNN)</li><li><i class="key-dot ctx"></i>Unconstrained (UMLP)</li></ul>
+      <div class="plot">{{pathsFig}}</div>
+      <p class="fig-src">Source: Table 2. 100 pairs per model; 3,000 in all.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="search" aria-labelledby="h-search">
+  <div class="wrap">
+    <h2 id="h-search">Better solutions where classical bounds are loosest</h2>
+    <div class="cols">
+      <div class="prose">
+        <p>We built L2B into DAOOPT, an AND/OR branch-and-bound solver written in C++, through a TorchScript export, with batched lookahead queries and a two-level cache. The baseline is the same solver with MBE at i-bound 4. Both get the same wall-clock budget, and we report the relative improvement of the best MPE value found at 1, 5 and 10 minutes.</p>
+        <p>On the 11 high-treewidth instances, L2B-guided search was ahead of MBE at 10 minutes on every one, at both confidence levels, by 0.13% to 5.7% (mean {{n.aobbMean}}%). On four random-uniform instances it starts behind at 1 minute and overtakes by 5. The unconstrained network, often the tighter predictor on the same random-uniform models, ended behind MBE on five of them. A bound that inverts on one search step in four is sometimes too optimistic at one node and too pessimistic at the next, and that is what produces pruning errors.</p>
+      </div>
+      <aside class="side"><p class="ref">In the paper: Section 5, Table 3, and Tables 11 to 13 in the appendix, which cover all 30 models. On the low-treewidth families MBE at i-bound 4 already finds the optimum, so there is little room to improve.</p></aside>
+    </div>
+    <figure class="fig" aria-labelledby="aobb-title">
+      <figcaption><span class="fig-title" id="aobb-title">Improvement in the best MPE value found, over MBE at the same time budget</span><span class="fig-sub">\(\Delta = (\text{MPE}_{\text{neural}} - \text{MPE}_{\text{MBE}}) / |\text{MPE}_{\text{MBE}}|\), mean over 3 queries per instance. Positive means the network-guided search found a better solution.</span></figcaption>
+      <div class="fig-tools">
+        <div class="seg needs-js" data-seg="aobb" role="group" aria-label="Confidence level">
+          <button type="button" data-g="0.95" aria-pressed="true">\(\gamma = 0.95\)</button>
+          <button type="button" data-g="0.999" aria-pressed="false">\(\gamma = 0.999\)</button>
+        </div>
+        <ul class="legend"><li><i class="key-sw up"></i>Better than MBE</li><li><i class="key-sw down"></i>Worse than MBE</li></ul>
+      </div>
+      <div class="plot" data-plot="aobb">{{aobbFig}}</div>
+      <p class="fig-src">Source: Table 3. "rus" are random-uniform models with about 1,100 binary variables; "g" are Ising grids. A dash is a missing entry in the paper.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="cost" aria-labelledby="h-cost">
+  <div class="wrap">
+    <h2 id="h-cost">The offline cost, and when it pays back</h2>
+    <div class="cols">
+      <div class="prose">
+        <p>L2B trades training time for inference time, and label generation dominates. A 20,000-query dataset at i-bound 10 takes a one-time 3 hours on Bayesian networks and up to about 60 hours on the random-uniform family. Training takes under 10 minutes on one GPU and calibration is negligible.</p>
+        <p>Branch-and-bound is the setting where that pays off. One standalone MBE bound at i-bound 4 already costs 35 to 235 seconds per query on the random-uniform family, so the one-time cost breaks even after roughly 1,000 to 6,000 queries, while a solver evaluates a bound at every node it visits against one fixed model. For a single one-off query, the budget is better spent on inference directly.</p>
+      </div>
+      <aside class="side"><p class="ref">In the paper: Appendix G, and Figure 4 for per-query times by family.</p></aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="limits" aria-labelledby="h-limits">
+  <div class="wrap">
+    <h2 id="h-limits">Limitations</h2>
+    <ul class="limits">
+      <li><h3>One network per model</h3><p>L2B specializes a predictor to a model with fixed structure and parameters. It favours tight instance-specific bounds over generalizing across models, so a new model needs new labels and a new network.</p><span class="ref">Section 6</span></li>
+      <li><h3>The guarantee is per node</h3><p>Calibration gives coverage at each search node, not jointly over a whole search path, so a single underestimate can prune the optimal subtree. The search stays anytime and every incumbent solution is still a feasible assignment with its true score; \(\gamma\) trades violation risk against speed.</p><span class="ref">Sections 4 and 6</span></li>
+      <li><h3>Monotonicity costs some coverage</h3><p>Capping the per-bin margins lowers effective coverage in some bins. At \(\gamma = 0.999\) the mean worst-bin coverage on the calibration set falls from 1.000 to 0.674, while 22 of 30 models still hold test coverage above 0.999. We accept this trade: a non-monotone bound can prune the optimum through one inversion, an under-covered monotone one only with a probability \(\gamma\) controls.</p><span class="ref">Section 5 and Appendix J</span></li>
+      <li><h3>Offline labels are expensive</h3><p>Hours to days of MBE labelling per model is worthwhile only when the model is queried many times, as inside branch-and-bound. On the grid family, JGLP at i-bound 4 remains tighter than our calibrated bound at \(\gamma = 0.999\).</p><span class="ref">Section 5 and Appendix G</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec abstract" id="paper" aria-labelledby="h-abstract">
+  <div class="wrap">
+    <h2 id="h-abstract">Abstract</h2>
+    <div class="cols">
+      <div>
+        <p>Probabilistic graphical models (PGMs) compactly encode structured joint distributions, but Most Probable Explanation (MPE), which finds the highest-probability assignment to unobserved variables, remains computationally intractable in large, densely structured models. Anytime systematic search, such as branch-and-bound (B&amp;B), is a popular approach, but its efficiency depends on tight admissible upper bounds that are often prohibitively expensive to compute using classical methods like Mini-Bucket Elimination (MBE). We introduce Learning to Bound (L2B), a data-driven framework that amortizes bound computation cost by training a neural predictor. L2B targets two key properties required for effective search bounds: admissibility, which is achieved via statistical calibration techniques, and progressive tightening as evidence accumulates, which is enforced through structural architectural constraints that ensure monotonicity by construction. Across challenging benchmarks, L2B delivers tighter, monotonic bounds at orders-of-magnitude lower cost on every PGM family, and yields measurable improvements when integrated with branch-and-bound on high-treewidth instances.</p>
+        <ul class="res">
+          <li><b>Paper</b><span><a href="https://arxiv.org/abs/2610.39305" target="_blank" rel="noopener">arXiv:2610.39305</a>, with the full appendix (<a href="https://arxiv.org/pdf/2610.39305" target="_blank" rel="noopener">PDF</a>). The AAAI 2027 proceedings version will be linked here when it is published.</span></li>
+          <li><b>Venue</b><span>AAAI 2027, Main Technical Track. Montréal, February 16 to 23, 2027.</span></li>
+          <li><b>Related</b><span><a href="../neural-dual-bounds/">Neural Dual Bounds</a> (NeurIPS 2026 Spotlight), our companion work on neural bounds that are valid by construction rather than by calibration.</span></li>
+          <li><b>Contact</b><span><a href="../#contact">Akshay Vyas</a></span></li>
+        </ul>
+      </div>
+      <aside class="paper-card"><a href="https://arxiv.org/abs/2610.39305" target="_blank" rel="noopener" aria-label="Open the paper on arXiv"><img src="paper-first-page.jpg" width="560" height="{{thumbH}}" alt="First page of the paper, with title, authors and abstract." loading="lazy"></a></aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cite" aria-labelledby="h-cite">
+  <div class="wrap">
+    <h2 id="h-cite">Cite this paper</h2>
+    <div class="bib"><pre id="bibtex">@inproceedings{vyas2027learning,
+  title     = {Learning to Bound: Monotonic, Calibrated Neural
+               Upper Bounds for {MPE} Inference},
+  author    = {Vyas, Akshay and Dong, Hailiang and Arya, Shivvrat
+               and Malhotra, Brij and Rahman, Tahrima
+               and Gogate, Vibhav and Ruozzi, Nicholas},
+  booktitle = {Proceedings of the AAAI Conference
+               on Artificial Intelligence},
+  year      = {2027},
+  note      = {To appear. Preprint: arXiv:2610.39305}
+}</pre><button type="button" class="btn btn-sm needs-js" data-copy-from="bibtex">Copy BibTeX</button></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot"><div class="wrap"><span>© 2026 the authors. Page by <a href="../">Akshay Vyas</a>.</span><span>Updated December 2026.</span></div></footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Learning to Bound: Monotonic, Calibrated Neural Upper Bounds for MPE Inference",
+  "author": [
+    { "@type": "Person", "name": "Akshay Vyas", "url": "https://akshay25vyas.github.io/" },
+    { "@type": "Person", "name": "Hailiang Dong" },
+    { "@type": "Person", "name": "Shivvrat Arya" },
+    { "@type": "Person", "name": "Brij Malhotra" },
+    { "@type": "Person", "name": "Tahrima Rahman" },
+    { "@type": "Person", "name": "Vibhav Gogate" },
+    { "@type": "Person", "name": "Nicholas Ruozzi" }
+  ],
+  "datePublished": "2026-10-29",
+  "isPartOf": { "@type": "PublicationEvent", "name": "The 41st Annual AAAI Conference on Artificial Intelligence (AAAI 2027)" },
+  "url": "https://akshay25vyas.github.io/learning-to-bound/",
+  "sameAs": "https://arxiv.org/abs/2610.39305"
+}
+</script>
+<script>
+{{app}}
+</script>
+</body>
+</html>
